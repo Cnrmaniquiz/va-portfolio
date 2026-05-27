@@ -1,0 +1,627 @@
+import { useRef, useState } from "react";
+import { BrowserRouter, Link, NavLink, Route, Routes } from "react-router-dom";
+import { motion } from "framer-motion";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BriefcaseBusiness,
+  CalendarDays,
+  ClipboardCheck,
+  Download,
+  ExternalLink,
+  FolderKanban,
+  Home,
+  House,
+  Image,
+  Mail,
+  Menu,
+  MessageCircle,
+  PenLine,
+  Play,
+  Sparkles,
+  TrendingUp,
+  Video,
+  X
+} from "lucide-react";
+
+// Replace this file with a new portrait anytime:
+// src/assets/cojie-portrait.png
+import portrait from "./assets/cojie-portrait.png";
+
+import propertyPostcard from "./assets/portfolio/postcards/property-postcard.avif";
+import hotelFlyer from "./assets/portfolio/postcards/hotel-flyer.avif";
+import propertyFlyer from "./assets/portfolio/postcards/property-flyer.avif";
+import airbnbPostcard from "./assets/portfolio/postcards/airbnb-postcard.avif";
+import eventFlyer from "./assets/portfolio/postcards/event-flyer.avif";
+import bookCover from "./assets/portfolio/books/book-cover.avif";
+import bookSpine from "./assets/portfolio/books/book-spine.avif";
+import bookCoverTwo from "./assets/portfolio/books/book-cover-2.avif";
+import bookLayout from "./assets/portfolio/books/book-layout.avif";
+import propertyGraphic from "./assets/portfolio/real-estate/property-graphic.avif";
+import listingPostcard from "./assets/portfolio/real-estate/listing-postcard.avif";
+import communityFlyer from "./assets/portfolio/real-estate/community-flyer.avif";
+import testimonialPromo from "./assets/portfolio/social/testimonial-promo.avif";
+
+const contact = {
+  email: "cnrmaniquiz@gmail.com",
+  handle: "@cnrmaniquiz",
+  gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=cnrmaniquiz@gmail.com"
+};
+
+// Update this when you add a resume PDF.
+const resumeHref = "#";
+
+// Update these when you add public social profiles.
+const socials = [
+  { label: "Facebook", href: "https://www.facebook.com/cnrmaniquiz/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/cojie-nicole-maniquiz-2b5155275/" },
+  { label: "Email", href: contact.gmail }
+];
+
+const services = [
+  {
+    title: "Short Term Rental Operations",
+    icon: House,
+    copy: "Calendar management, guest communication, reservations, review management, and overall guest experience."
+  },
+  {
+    title: "Listing & Revenue Support",
+    icon: TrendingUp,
+    copy: "Listing creation and optimization, pricing support, market research, and performance tracking."
+  },
+  {
+    title: "Real Estate Admin Support",
+    icon: FolderKanban,
+    copy: "Transaction coordination, document management, email handling, and general administrative tasks."
+  },
+  {
+    title: "Creative & Marketing Support",
+    icon: PenLine,
+    copy: "Social media content, graphics, presentations, email design, brand templates, and more."
+  }
+];
+
+const aboutCards = [
+  {
+    title: "Operations Mindset",
+    icon: ClipboardCheck,
+    copy: "Systems-driven and detail-oriented support for STR operations, workflows, and day-to-day responsibilities."
+  },
+  {
+    title: "Detail Oriented Support",
+    icon: Sparkles,
+    copy: "Accurate, organized, and proactive, making sure nothing falls through the cracks."
+  },
+  {
+    title: "Creative + Admin Blend",
+    icon: PenLine,
+    copy: "From admin tasks to content creation, I bring both creativity and structure to every project."
+  }
+];
+
+const tools = [
+  "Hostaway",
+  "Guesty",
+  "PriceLabs",
+  "Airbnb",
+  "VRBO",
+  "Booking.com",
+  "Google Workspace",
+  "Google Sheets",
+  "Canva",
+  "Photoshop",
+  "CapCut",
+  "ChatGPT",
+  "Gemini",
+  "Meta Ads Manager",
+  "Wix",
+  "QuickBooks",
+  "Clockify"
+];
+
+const portfolioPreview = [
+  {
+    title: "STR Listing Support",
+    image: propertyPostcard,
+    copy: "Curated designs and listing support that attract and convert guests."
+  },
+  {
+    title: "Guest Communication & Operations",
+    image: hotelFlyer,
+    copy: "Timely, professional, and personalized support."
+  },
+  {
+    title: "Creative Content",
+    image: testimonialPromo,
+    copy: "Engaging visuals and content that elevate brands."
+  }
+];
+
+const websiteSamples = [
+  {
+    title: "Portfolio",
+    href: "https://cnrmaniquiz.wixsite.com/virtual-assistant",
+    copy: "Wix portfolio and virtual assistant service page."
+  },
+  {
+    title: "Panama Guide",
+    href: "https://panama-guide.besthomeeverteam.workers.dev/",
+    copy: "Cloudflare-hosted guide page built with AI-assisted website creation."
+  },
+  {
+    title: "Unit 2208",
+    href: "https://unit-2208.besthomeeverteam.workers.dev/",
+    copy: "Cloudflare property resource page for guest-facing information."
+  },
+  {
+    title: "Canva VIP Tour",
+    href: "https://palmcity-viptour.my.canva.site/",
+    copy: "Canva website for a polished lightweight digital experience."
+  }
+];
+
+const categories = [
+  {
+    id: "postcards",
+    tab: "Postcards & Flyers",
+    title: "Postcards & Flyers",
+    description: "Eye-catching postcards and flyers that promote properties, events, and services.",
+    items: [
+      { title: "Property Postcard", image: propertyPostcard },
+      { title: "Hotel Flyer", image: hotelFlyer },
+      { title: "Property Flyer", image: propertyFlyer },
+      { title: "Airbnb Postcard", image: airbnbPostcard },
+      { title: "Event Flyer", image: eventFlyer }
+    ]
+  },
+  {
+    id: "books",
+    tab: "Book Graphics",
+    title: "Book Graphics",
+    description: "Cover designs and promotional layouts for authored books.",
+    items: [
+      { title: "Book Cover", image: bookCover },
+      { title: "Book Back & Spine", image: bookSpine },
+      { title: "Book Cover", image: bookCoverTwo },
+      { title: "Book Interior Layout", image: bookLayout }
+    ]
+  },
+  {
+    id: "real-estate",
+    tab: "Real Estate Graphics",
+    title: "Real Estate Graphics",
+    description: "Marketing materials that showcase listings and drive results.",
+    items: [
+      { title: "Property Graphic", image: propertyGraphic },
+      { title: "Listing Postcard", image: listingPostcard },
+      { title: "Community Flyer", image: communityFlyer },
+      { title: "Property Flyer", image: propertyFlyer }
+    ]
+  },
+  {
+    id: "social",
+    tab: "Social & Testimonials",
+    title: "Social & Testimonials",
+    description: "Social media graphics and testimonials that build trust and engagement.",
+    items: [
+      { title: "Testimonial Promo", image: testimonialPromo },
+      { title: "Client Review", image: bookLayout },
+      { title: "Social Post", image: communityFlyer },
+      { title: "Quote Graphic", image: airbnbPostcard }
+    ]
+  }
+];
+
+const videos = [
+  { title: "Luxury Home Tour", subtitle: "Cinematic property showcase", duration: "0:30", label: "Reel Edit" },
+  { title: "Palm Beach Lifestyle Promo", subtitle: "Destination & community highlights", duration: "0:45", label: "Promo Video" },
+  { title: "Family Time in Palm Beach", subtitle: "Heartwarming lifestyle edit", duration: "0:28", label: "Social Video" }
+];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
+};
+
+function Button({ children, href, variant = "primary", as = "a" }) {
+  const className = `btn ${variant === "primary" ? "btn-primary" : "btn-outline"}`;
+  if (as === "link") return <Link className={className} to={href}>{children}</Link>;
+  return <a className={className} href={href}>{children}</a>;
+}
+
+function SectionLabel({ children }) {
+  return <p className="label mb-3">{children}</p>;
+}
+
+function Card({ children, className = "" }) {
+  return <motion.article className={`soft-card ${className}`} variants={fadeUp}>{children}</motion.article>;
+}
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  const nav = [
+    { label: "Home", href: "/" },
+    { label: "Experience", href: "/#experience" },
+    { label: "Services", href: "/#services" },
+    { label: "Tools", href: "/#tools" },
+    { label: "Portfolio", href: "/portfolio", sub: "Graphics Portfolio" },
+    { label: "Contact", href: "/#contact" }
+  ];
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-rose/15 bg-cream/82 backdrop-blur-xl">
+      <div className="shell flex min-h-[88px] items-center justify-between gap-4">
+        <Link to="/" className="leading-none">
+          <span className="font-script text-4xl text-cocoa">Cojie Nicole</span>
+          <span className="mt-1 block text-center text-[10px] font-bold uppercase tracking-[0.38em] text-mauve">Virtual Assistant</span>
+        </Link>
+
+        <nav className="hidden items-center gap-8 text-sm font-semibold text-cocoa lg:flex">
+          {nav.map((item) => item.href.startsWith("/") && !item.href.includes("#") ? (
+            <NavLink className={({ isActive }) => `relative ${isActive ? "text-mauve" : ""}`} key={item.label} to={item.href}>
+              {item.label}
+              {item.sub && <span className="absolute -bottom-10 left-1/2 hidden -translate-x-1/2 rounded-2xl border border-rose/20 bg-white px-4 py-2 text-xs text-cocoa shadow-soft xl:block">{item.sub}</span>}
+            </NavLink>
+          ) : (
+            <a key={item.label} href={item.href}>{item.label}</a>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-3 lg:flex">
+          <a className="btn btn-primary" href={resumeHref}>
+            Resume <Download size={16} />
+          </a>
+        </div>
+
+        <button aria-label="Open menu" className="rounded-2xl border border-rose/20 bg-white p-3 lg:hidden" onClick={() => setOpen(!open)}>
+          {open ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </div>
+
+      {open && (
+        <div className="shell grid gap-2 pb-5 lg:hidden">
+          {nav.map((item) => item.href.startsWith("/") && !item.href.includes("#") ? (
+            <Link className="rounded-2xl bg-white/80 px-4 py-3 font-semibold" key={item.label} to={item.href} onClick={() => setOpen(false)}>{item.label}</Link>
+          ) : (
+            <a className="rounded-2xl bg-white/80 px-4 py-3 font-semibold" key={item.label} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>
+          ))}
+        </div>
+      )}
+    </header>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="mt-16 bg-gradient-to-r from-mauve to-rose text-white">
+      <div className="shell grid gap-8 py-10 md:grid-cols-[1.2fr_1fr_1fr]">
+        <div>
+          <p className="font-script text-4xl">Cojie Nicole</p>
+          <p className="mt-2 text-sm text-white/82">Virtual Assistant | STR Operations | Real Estate Admin | Creative Support</p>
+          <p className="mt-4 text-xs text-white/70">© 2026 Cojie Nicole. All rights reserved.</p>
+        </div>
+        <div>
+          <p className="font-bold">Connect</p>
+          <a className="mt-3 inline-flex items-center gap-2 text-sm text-white/82" href={contact.gmail}><Mail size={15} />{contact.email}</a>
+          <p className="mt-2 text-sm text-white/82">{contact.handle}</p>
+        </div>
+        <div>
+          <p className="font-bold">Follow Me</p>
+          <div className="mt-3 flex gap-3">
+            {socials.map((item) => <a className="grid h-10 w-10 place-items-center rounded-full bg-white/15" href={item.href} key={item.label}>{item.label[0]}</a>)}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function HomeHero() {
+  return (
+    <section className="relative overflow-hidden border-b border-rose/10 bg-linen/60">
+      <div className="shell grid min-h-[690px] items-center gap-10 py-14 lg:grid-cols-[1fr_0.92fr]">
+        <motion.div variants={fadeUp} initial="hidden" animate="show">
+          <SectionLabel>Hi, I&apos;m Cojie Nicole</SectionLabel>
+          <h1 className="max-w-3xl font-serif text-5xl font-bold leading-[0.95] text-cocoa md:text-7xl">
+            Virtual Assistant for <span className="text-rose">STR, Real Estate & Creative Operations</span>
+          </h1>
+          <p className="mt-7 max-w-xl text-lg leading-8 text-cocoa/76">
+            3+ years of experience helping short term rental hosts, real estate professionals, and entrepreneurs with operations, guest communication, listing support, admin tasks, and creative work.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Button href="/portfolio" as="link">View My Work <ArrowRight size={16} /></Button>
+            <Button href={contact.gmail} variant="outline">Contact Me <Mail size={16} /></Button>
+          </div>
+          <div className="mt-10 grid max-w-2xl grid-cols-2 gap-4 md:grid-cols-4">
+            {["3+ Years Experience", "STR Operations", "Guest Communication", "Creative Support"].map((stat, index) => (
+              <div className="soft-card p-4 text-center" key={stat}>
+                <CalendarDays className="mx-auto mb-2 text-rose" size={22 + index} />
+                <p className="text-sm font-bold text-cocoa">{stat}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div className="relative min-h-[560px]" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }}>
+          <div className="absolute inset-8 rounded-full bg-blush/45 blur-3xl" />
+          <div className="floral-line absolute right-0 top-10 h-80 w-64 rounded-full opacity-70" />
+          <img className="relative z-10 ml-auto h-[620px] w-full rounded-[2rem] object-cover object-top shadow-soft lg:w-[88%]" src={portrait} alt="Cojie Nicole Maniquiz portrait" />
+        </motion.div>
+      </div>
+      <div className="wave-divider h-24 bg-cream" />
+    </section>
+  );
+}
+
+function AboutSection() {
+  return (
+    <motion.section className="section-pad shell grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]" id="experience" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }}>
+      <div>
+        <p className="script-label">About Me</p>
+        <h2 className="mt-4 font-serif text-4xl font-bold leading-tight md:text-5xl">Organized, reliable, and <span className="text-rose">easy to work with.</span></h2>
+        <p className="mt-6 leading-8 text-cocoa/72">I combine operational excellence with a creative touch to help property hosts and real estate professionals save time, delight guests, and grow their business with confidence.</p>
+        <p className="mt-6 font-script text-3xl text-rose">— Cojie Nicole</p>
+      </div>
+      <div className="grid gap-5 md:grid-cols-3">
+        {aboutCards.map(({ title, icon: Icon, copy }) => (
+          <Card className="p-6 text-center" key={title}>
+            <div className="mx-auto mb-7 grid h-16 w-16 place-items-center rounded-full bg-blush/35 text-rose"><Icon size={28} /></div>
+            <h3 className="font-serif text-xl font-bold">{title}</h3>
+            <p className="mt-3 text-sm leading-7 text-cocoa/70">{copy}</p>
+          </Card>
+        ))}
+      </div>
+    </motion.section>
+  );
+}
+
+function ServicesSection() {
+  return (
+    <section className="section-pad border-y border-rose/10 bg-white/55" id="services">
+      <div className="shell text-center">
+        <SectionLabel>How I Can Help</SectionLabel>
+        <h2 className="font-serif text-4xl font-bold md:text-5xl">Services & Experience</h2>
+        <p className="mt-3 text-cocoa/70">End-to-end support for your STR and real estate business.</p>
+        <motion.div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
+          {services.map(({ title, icon: Icon, copy }) => (
+            <Card className="p-7 text-center hover:-translate-y-1" key={title}>
+              <Icon className="mx-auto mb-7 text-rose" size={42} />
+              <h3 className="font-serif text-2xl font-bold">{title}</h3>
+              <p className="mt-4 text-sm leading-7 text-cocoa/70">{copy}</p>
+            </Card>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function ToolMarquee() {
+  const row = [...tools, ...tools];
+  return (
+    <section className="section-pad shell py-12" id="tools">
+      <div className="text-center">
+        <SectionLabel>Tools I Use</SectionLabel>
+      </div>
+      <div className="marquee-mask mt-5 overflow-hidden border-y border-rose/15 py-4">
+        <div className="tool-track flex w-max gap-4">
+          {row.map((tool, index) => (
+            <span className="inline-flex min-h-12 items-center gap-2 rounded-full border border-rose/15 bg-white/75 px-6 text-sm font-bold text-cocoa/80 shadow-sm" key={`${tool}-${index}`}>
+              <Sparkles size={14} className="text-rose" /> {tool}
+            </span>
+          ))}
+        </div>
+      </div>
+      <p className="mt-5 text-center text-sm text-cocoa/65">Continuously learning and using the best tools to get the job done efficiently.</p>
+    </section>
+  );
+}
+
+function PortfolioPreview() {
+  return (
+    <section className="section-pad shell">
+      <div className="text-center">
+        <SectionLabel>Portfolio Preview</SectionLabel>
+        <h2 className="font-serif text-4xl font-bold md:text-5xl">A glimpse of my work</h2>
+      </div>
+      <div className="mt-10 grid gap-5 md:grid-cols-3">
+        {portfolioPreview.map((item) => (
+          <Card className="overflow-hidden" key={item.title}>
+            <img className="h-56 object-cover" src={item.image} alt={item.title} />
+            <div className="p-6">
+              <h3 className="font-serif text-2xl font-bold">{item.title}</h3>
+              <p className="mt-2 text-sm leading-7 text-cocoa/70">{item.copy}</p>
+            </div>
+          </Card>
+        ))}
+      </div>
+      <div className="mt-8 text-center">
+        <Button href="/portfolio" as="link" variant="outline">Explore Graphics Portfolio <ArrowRight size={16} /></Button>
+      </div>
+    </section>
+  );
+}
+
+function CTASection() {
+  return (
+    <section className="shell" id="contact">
+      <div className="rounded-[2rem] bg-gradient-to-r from-mauve to-rose p-8 text-white shadow-soft md:p-10">
+        <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
+          <div>
+            <h2 className="font-serif text-4xl font-bold">Let&apos;s work together!</h2>
+            <p className="mt-2 text-white/82">Reliable support. Seamless operations. More time for what matters.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a className="btn bg-white text-mauve" href={`mailto:${contact.email}`}>Email Me <Mail size={16} /></a>
+            <a className="btn bg-white/15 text-white" href={contact.gmail}>Let&apos;s Connect <MessageCircle size={16} /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HomePage() {
+  return (
+    <>
+      <HomeHero />
+      <AboutSection />
+      <ServicesSection />
+      <ToolMarquee />
+      <PortfolioPreview />
+      <CTASection />
+    </>
+  );
+}
+
+function GraphicsPortfolioHero() {
+  return (
+    <section className="border-b border-rose/10 bg-linen/70">
+      <div className="shell grid min-h-[520px] items-center gap-10 py-16 lg:grid-cols-[0.95fr_1.05fr]">
+        <motion.div variants={fadeUp} initial="hidden" animate="show">
+          <span className="mb-5 inline-flex rounded-full border border-rose/20 bg-white px-4 py-2 text-xs font-bold text-mauve">Graphics Portfolio</span>
+          <SectionLabel>Design With Purpose</SectionLabel>
+          <h1 className="font-serif text-5xl font-bold leading-tight md:text-7xl">My <span className="text-rose">Graphics Portfolio</span></h1>
+          <p className="mt-6 max-w-xl text-lg leading-8 text-cocoa/75">Creative designs crafted to inspire, connect, and communicate with clarity.</p>
+          <p className="mt-4 max-w-xl leading-8 text-cocoa/68">Explore a curated collection of my work organized by category. This page features design samples including postcards, book graphics, real estate marketing, promotional graphics, testimonials, and video edits.</p>
+          <a className="btn btn-primary mt-8" href="#categories">Browse Categories <ArrowRight size={16} /></a>
+        </motion.div>
+        <motion.div className="soft-card relative min-h-[390px] overflow-hidden p-8" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.65 }}>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_24%_20%,rgba(232,184,190,0.48),transparent_18rem),linear-gradient(135deg,#fff,#f7edea)]" />
+          <div className="relative grid h-full place-items-center rounded-[2rem] border border-rose/15 bg-white/50 p-8 text-center">
+            <Sparkles className="mx-auto mb-5 text-rose" size={42} />
+            <p className="font-script text-5xl text-mauve">Create with purpose</p>
+            <p className="mt-4 max-w-sm text-cocoa/65">Notebook, coffee, laptop, flowers, and a blush desk setup placeholder.</p>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function CategoryTabs() {
+  const tabs = [{ id: "all", label: "All" }, ...categories.map(({ id, tab }) => ({ id, label: tab })), { id: "videos", label: "Video Edits" }];
+  return (
+    <div className="shell sticky top-[88px] z-30 -mt-7 flex gap-3 overflow-x-auto rounded-[2rem] border border-rose/15 bg-cream/88 p-3 shadow-soft backdrop-blur-xl" id="categories">
+      {tabs.map((tab) => (
+        <a className="inline-flex min-w-max items-center gap-2 rounded-full border border-rose/15 bg-white px-5 py-3 text-sm font-bold text-cocoa/78 hover:bg-rose hover:text-white" href={tab.id === "all" ? "#categories" : `#${tab.id}`} key={tab.id}>
+          {tab.id === "all" ? <Home size={16} /> : <Image size={16} />} {tab.label}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function PortfolioCarousel({ category }) {
+  const ref = useRef(null);
+  const scroll = (direction) => ref.current?.scrollBy({ left: direction * 340, behavior: "smooth" });
+
+  return (
+    <section className="shell py-8" id={category.id}>
+      <div className="mb-5 flex items-end justify-between gap-4">
+        <div>
+          <h2 className="font-serif text-3xl font-bold">{category.title}</h2>
+          <p className="mt-1 text-sm text-cocoa/65">{category.description}</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="text-sm font-bold text-rose">View all</span>
+          <button className="grid h-10 w-10 place-items-center rounded-full border border-rose/20 bg-white text-rose" onClick={() => scroll(-1)}><ArrowLeft size={16} /></button>
+          <button className="grid h-10 w-10 place-items-center rounded-full border border-rose/20 bg-white text-rose" onClick={() => scroll(1)}><ArrowRight size={16} /></button>
+        </div>
+      </div>
+      <div className="portfolio-row" ref={ref}>
+        {category.items.map((item) => (
+          <motion.article className="soft-card overflow-hidden" whileHover={{ y: -6 }} key={`${category.id}-${item.title}`}>
+            <img className="h-56 w-full object-cover" src={item.image} alt={item.title} />
+            <div className="flex items-center gap-2 p-4">
+              <span className="grid h-6 w-6 place-items-center rounded-full bg-rose/20 text-xs font-bold text-rose">D</span>
+              <p className="text-sm font-bold">{item.title}</p>
+            </div>
+          </motion.article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function VideoCard({ item }) {
+  return (
+    <motion.article className="soft-card min-w-[310px] overflow-hidden" whileHover={{ y: -6 }}>
+      <div className="relative grid h-48 place-items-center bg-gradient-to-br from-mauve to-rose text-white">
+        <div className="grid h-16 w-16 place-items-center rounded-full border border-white/70 bg-white/20 backdrop-blur"><Play fill="white" /></div>
+        <span className="absolute bottom-3 left-3 rounded-full bg-cocoa/80 px-3 py-1 text-sm font-bold">{item.duration}</span>
+        <span className="absolute right-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-bold text-rose">{item.label}</span>
+      </div>
+      <div className="p-4">
+        <h3 className="font-bold">{item.title}</h3>
+        <p className="mt-1 text-sm text-cocoa/65">{item.subtitle}</p>
+      </div>
+    </motion.article>
+  );
+}
+
+function VideoSection() {
+  return (
+    <section className="shell py-8" id="videos">
+      <div className="mb-5 flex items-end justify-between gap-4">
+        <div>
+          <h2 className="font-serif text-3xl font-bold">Video Edits</h2>
+          <p className="mt-1 text-sm text-cocoa/65">Engaging video edits for social media, promos, and property showcases.</p>
+        </div>
+        <span className="text-sm font-bold text-rose">View all</span>
+      </div>
+      <div className="portfolio-row">
+        {videos.map((item) => <VideoCard item={item} key={item.title} />)}
+      </div>
+      <div className="soft-card mt-8 p-6">
+        <h3 className="font-serif text-2xl font-bold">Video Embed Area</h3>
+        <p className="mt-2 text-sm leading-7 text-cocoa/70">Video samples can be embedded from Google Drive or uploaded directly later.</p>
+        <a className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-rose" href="https://drive.google.com/drive/folders/19BFmSZpKtY6f5iYhIEW6tFjmTtzSDWAB?usp=drive_link" target="_blank" rel="noreferrer">Open Google Drive Folder <ExternalLink size={14} /></a>
+        {/* Paste Google Drive iframe embed links below when ready. */}
+      </div>
+    </section>
+  );
+}
+
+function GraphicsPortfolioPage() {
+  return (
+    <>
+      <GraphicsPortfolioHero />
+      <CategoryTabs />
+      <div className="py-10">
+        {categories.map((category) => <PortfolioCarousel category={category} key={category.id} />)}
+        <VideoSection />
+      </div>
+      <section className="shell pb-16">
+        <div className="rounded-[2rem] bg-gradient-to-r from-blush to-rose p-8 text-cocoa shadow-soft md:p-10">
+          <h2 className="font-serif text-4xl font-bold">Let&apos;s create something beautiful together.</h2>
+          <p className="mt-3 max-w-2xl text-cocoa/75">Have a project in mind or need custom graphics? I&apos;d love to help bring your vision to life.</p>
+          <a className="btn btn-primary mt-6" href={contact.gmail}>Get in Touch <Mail size={16} /></a>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function AppLayout() {
+  return (
+    <>
+      <Header />
+      <main>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/portfolio" element={<GraphicsPortfolioPage />} />
+        </Routes>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppLayout />
+    </BrowserRouter>
+  );
+}
